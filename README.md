@@ -10,7 +10,9 @@ cargo run --quiet
 softmax: [0.0900, 0.2447, 0.6652]
 ```
 
-The command exits successfully when the input passes the check.
+## How it works
+
+stabmax-rs subtracts the largest logit before calculating exponentials. It then divides each exponential by their sum and prints probabilities that remain ordered without overflowing on the large values in the example.
 
 ```
 cargo test
@@ -18,4 +20,4 @@ cargo test
 
 No third-party crates are used.
 
-What is not built yet is in [ROADMAP.md](ROADMAP.md): batched tensors, temperature and masking options, and a streaming API.
+Further work is tracked in [ROADMAP.md](ROADMAP.md).
